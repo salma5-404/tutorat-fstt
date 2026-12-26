@@ -20,7 +20,7 @@ function Formulaire({ seance, modules }) {
     try {
       await (seance ? api('PUT', `/seances/${seance.id}`, corps) : api('POST', '/seances', corps));
       notifier(seance ? 'La séance est modifiée.' : 'La séance est publiée.');
-      naviguer('/mes-seances');
+      naviguer('/seances');
     } catch (err) {
       setErreur(err);
       setOccupe(false);
@@ -46,7 +46,7 @@ function Formulaire({ seance, modules }) {
       {mode === 'PRESENTIEL'
         ? <Champ key="salle" label="Salle" large><input name="salle" required maxLength={60} defaultValue={seance?.salle ?? ''} placeholder="Ex. : B05" /></Champ>
         : <Champ key="lien" label="Lien de visioconférence" large><input name="lienVisio" type="url" required defaultValue={seance?.lienVisio ?? ''} placeholder="https://" /></Champ>}
-      <Champ label="Date"><input name="jour" type="date" required defaultValue={seance?.dateDebut.slice(0, 10)} /></Champ>
+      <Champ label="Date"><input name="jour" type="date" required min={new Date().toLocaleDateString('en-CA')} defaultValue={seance?.dateDebut.slice(0, 10)} /></Champ>
       <Champ label="Places" aide={seance && seance.nbInscrits > 0 ? `Déjà inscrits : ${seance.nbInscrits}` : null}>
         <input name="placesMax" type="number" required min={Math.max(1, seance?.nbInscrits ?? 1)} max={200} defaultValue={seance?.placesMax ?? 10} />
       </Champ>
@@ -55,7 +55,7 @@ function Formulaire({ seance, modules }) {
       <Champ label="Programme (facultatif)" large><textarea name="description" rows={4} maxLength={600} defaultValue={seance?.description} /></Champ>
       {erreur && <Etat erreur={erreur} />}
       <div className="large actions">
-        <Lien vers="/mes-seances" className="bouton contour">Annuler</Lien>
+        <Lien vers="/seances" className="bouton contour">Annuler</Lien>
         <button className="bouton" disabled={occupe}>{seance ? 'Enregistrer' : 'Publier la séance'}</button>
       </div>
     </form>
@@ -64,7 +64,7 @@ function Formulaire({ seance, modules }) {
 
 export default function FormulaireSeance({ id }) {
   const modules = useChargement('/modules');
-  const seance = useChargement(id ? `/seances/${id}` : '/chiffres');
+  const seance = useChargement(id ? `/seances/${id}` : '/modules');
   const pret = modules.donnees && seance.donnees;
   return (
     <>
