@@ -1,7 +1,8 @@
+-- TUT-8 : modules, archivables (RG8)
 CREATE TABLE modules (
-  id SERIAL PRIMARY KEY,
-  code VARCHAR(20) NOT NULL UNIQUE,
-  nom VARCHAR(100) NOT NULL,
-  description TEXT,
-  actif BOOLEAN NOT NULL DEFAULT TRUE
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  code        TEXT NOT NULL UNIQUE COLLATE NOCASE,
+  nom         TEXT NOT NULL,
+  description TEXT NOT NULL DEFAULT '',
+  actif       INTEGER NOT NULL DEFAULT 1 CHECK (actif IN (0, 1))
 );
