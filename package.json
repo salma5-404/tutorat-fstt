@@ -1,0 +1,16 @@
+{
+  "name": "tutorat-fstt",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Application de gestion du tutorat entre étudiants - projet Scrum",
+  "workspaces": ["backend", "frontend"],
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "build": "npm run build -w frontend",
+    "seed": "npm run seed -w backend",
+    "start": "npm run start -w backend",
+    "dev:api": "npm run dev -w backend",
+    "dev:web": "npm run dev -w frontend",
+    "test": "npm run test -w backend"
+  }
+}

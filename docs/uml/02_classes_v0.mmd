@@ -1,0 +1,12 @@
+%% V0 : esquisse du lancement, sans attributs
+classDiagram
+  class Utilisateur
+  class Module
+  class Seance
+  class Inscription
+  class Avis
+  Utilisateur "1" --> "0..*" Seance : anime
+  Module "1" --> "0..*" Seance : concerne
+  Utilisateur "1" --> "0..*" Inscription : effectue
+  Seance "1" --> "0..*" Inscription : reçoit
+  Inscription "1" --> "0..1" Avis : donne

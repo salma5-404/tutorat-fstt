@@ -1,0 +1,25 @@
+%% TUT-9 : créer une séance (RG5)
+sequenceDiagram
+  actor T as Tuteur
+  participant F as FormulaireSeance
+  participant C as seanceController
+  participant S as seanceService
+  participant B as Base SQL
+  T->>F: Saisit module, mode, lieu, date, places
+  F->>C: POST /api/seances (JWT)
+  Note over C: Middleware : jeton valide et rôle TUTEUR (RO2)
+  C->>S: creerSeance(donnees, tuteur)
+  S->>S: valider(donnees)
+  S->>B: SELECT module
+  B-->>S: module
+  alt Salle ou lien valide, date future, module actif
+    S->>B: INSERT seances (statut PREVUE)
+    B-->>S: id
+    S-->>C: séance
+    C-->>F: 201 Created
+    F-->>T: « La séance est publiée. »
+  else Donnée invalide (RG5, RG8)
+    S-->>C: ErreurMetier 400
+    C-->>F: 400 { message, regle }
+    F-->>T: Message dans le formulaire
+  end
