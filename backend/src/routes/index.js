@@ -3,6 +3,7 @@ import { exiger, identifier } from '../middlewares/auth.js';
 import * as auth from '../controllers/authController.js';
 import * as modules from '../controllers/moduleController.js';
 import * as seances from '../controllers/seanceController.js';
+import * as inscriptions from '../controllers/inscriptionController.js';
 
 export const api = Router();
 api.use(identifier);
@@ -21,5 +22,9 @@ api.delete('/modules/:id', exiger('ADMIN'), modules.retirer);
 api.get('/seances', seances.lister);
 api.get('/seances/:id', seances.detail);
 api.post('/seances', exiger('TUTEUR'), seances.creer);
+
+// TUT-3 : inscriptions (un tuteur peut suivre la séance d'un autre tuteur)
+api.post('/seances/:id/inscriptions', exiger('ETUDIANT', 'TUTEUR'), seances.inscription);
+api.delete('/inscriptions/:id', exiger('ETUDIANT', 'TUTEUR'), inscriptions.annuler);
 
 api.use((_req, res) => res.status(404).json({ message: 'Route inconnue.', regle: null }));

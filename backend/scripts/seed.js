@@ -13,7 +13,7 @@ const dansJours = (jours, heure, minutes = 0) => {
 };
 
 transaction(() => {
-  for (const t of ['seances', 'modules', 'utilisateurs']) db.exec(`DELETE FROM ${t}`);
+  for (const t of ['inscriptions', 'seances', 'modules', 'utilisateurs']) db.exec(`DELETE FROM ${t}`);
   db.exec('DELETE FROM sqlite_sequence');
 
   const user = db.prepare('INSERT INTO utilisateurs (prenom, nom, email, role, mot_de_passe_hash) VALUES (?, ?, ?, ?, ?)');

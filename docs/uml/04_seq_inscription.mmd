@@ -1,0 +1,17 @@
+sequenceDiagram
+  actor E as Étudiant
+  participant API as seanceController
+  participant S as inscriptionService
+  participant BD as SQLite
+  E->>API: POST /api/seances/:id/inscriptions
+  API->>S: inscrire(seanceId, utilisateur)
+  S->>BD: BEGIN IMMEDIATE, lire la séance
+  alt RG7, RG2 ou RG1 non respectée
+    S->>BD: ROLLBACK
+    S-->>E: 403 ou 409 avec message
+  else inscription possible
+    S->>BD: INSERT inscription ACTIVE
+    S->>BD: statut COMPLETE si plus de place (RG3)
+    S->>BD: COMMIT
+    S-->>E: 201 + séance mise à jour
+  end
