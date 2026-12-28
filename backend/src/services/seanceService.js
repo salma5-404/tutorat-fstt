@@ -1,12 +1,14 @@
 // TUT-9, TUT-10 : créer et consulter les séances - règle RG5
-import { db, maintenant } from '../models/db.js';
+import { db, maintenant, transaction } from '../models/db.js';
 import { ErreurMetier, identifiant, texte } from './erreurs.js';
 import { trouverModule } from './moduleService.js';
 
 const SELECTION = `
   SELECT s.*, m.nom AS module_nom, m.code AS module_code,
          u.nom AS tuteur_nom, u.prenom AS tuteur_prenom,
-         0 AS nb_inscrits
+         (SELECT COUNT(*) FROM inscriptions i WHERE i.seance_id = s.id AND i.statut = 'ACTIVE') AS nb_inscrits,
+         (SELECT i.id FROM inscriptions i
+           WHERE i.seance_id = s.id AND i.statut = 'ACTIVE' AND i.etudiant_id = ?) AS mon_inscription
   FROM seances s
   JOIN modules m ON m.id = s.module_id
   JOIN utilisateurs u ON u.id = s.tuteur_id`;
@@ -27,10 +29,11 @@ const versJson = (s, lecteur) => ({
   placesRestantes: s.places_max - s.nb_inscrits,
   statut: s.statut,
   commencee: s.date_debut <= maintenant(),
+  monInscriptionId: s.mon_inscription,
 });
 
 export function trouverSeance(id, lecteur = null) {
-  const s = db.prepare(`${SELECTION} WHERE s.id = ?`).get(id);
+  const s = db.prepare(`${SELECTION} WHERE s.id = ?`).get(lecteur?.id ?? 0, id);
   if (!s) throw new ErreurMetier(404, 'Séance introuvable.');
   return versJson(s, lecteur);
 }
@@ -53,7 +56,7 @@ export function listerSeances(filtres = {}, lecteur = null) {
   const ou = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
   const ordre = filtres.aVenir === '1' ? 'ASC' : 'DESC';
   return db.prepare(`${SELECTION} ${ou} ORDER BY s.date_debut ${ordre}, s.id`)
-    .all(...valeurs)
+    .all(lecteur?.id ?? 0, ...valeurs)
     .map((s) => versJson(s, lecteur));
 }
 
@@ -108,3 +111,10 @@ export function creerSeance(d, tuteur) {
   return trouverSeance(Number(r.lastInsertRowid), tuteur);
 }
 
+
+/** RG3 : PREVUE <-> COMPLETE selon les places. À appeler dans une transaction. */
+export function recalculerStatut(id) {
+  const s = trouverSeance(id);
+  if (s.statut !== 'PREVUE' && s.statut !== 'COMPLETE') return;
+  db.prepare('UPDATE seances SET statut = ? WHERE id = ?').run(s.placesRestantes > 0 ? 'PREVUE' : 'COMPLETE', id);
+}
