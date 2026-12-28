@@ -7,7 +7,7 @@
     "start": "node --disable-warning=ExperimentalWarning src/server.js",
     "dev": "node --disable-warning=ExperimentalWarning --watch src/server.js",
     "seed": "node --disable-warning=ExperimentalWarning scripts/seed.js",
-    "test": "node --disable-warning=ExperimentalWarning --test tests/api.test.js"
+    "test": "node --disable-warning=ExperimentalWarning --test \"tests/*.test.js\""
   },
   "dependencies": { "express": "^5.1.0", "jose": "^6.0.0" }
 }
