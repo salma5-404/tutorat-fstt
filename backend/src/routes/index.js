@@ -4,6 +4,7 @@ import * as auth from '../controllers/authController.js';
 import * as modules from '../controllers/moduleController.js';
 import * as seances from '../controllers/seanceController.js';
 import * as inscriptions from '../controllers/inscriptionController.js';
+import * as statuts from '../controllers/statutController.js';
 
 export const api = Router();
 api.use(identifier);
@@ -26,5 +27,7 @@ api.post('/seances', exiger('TUTEUR'), seances.creer);
 // TUT-3 : inscriptions (un tuteur peut suivre la séance d'un autre tuteur)
 api.post('/seances/:id/inscriptions', exiger('ETUDIANT', 'TUTEUR'), seances.inscription);
 api.delete('/inscriptions/:id', exiger('ETUDIANT', 'TUTEUR'), inscriptions.annuler);
+
+api.patch('/seances/:id/statut', exiger('TUTEUR'), statuts.statut);
 
 api.use((_req, res) => res.status(404).json({ message: 'Route inconnue.', regle: null }));
