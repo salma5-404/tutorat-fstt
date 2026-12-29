@@ -8,6 +8,7 @@ import Compte from './pages/Compte.jsx';
 import Catalogue from './pages/Catalogue.jsx';
 import FormulaireSeance from './pages/FormulaireSeance.jsx';
 import DetailSeance from './pages/DetailSeance.jsx';
+import MesSeances from './pages/MesSeances.jsx';
 import { GestionModules } from './pages/Admin.jsx';
 import './style.css';
 
@@ -19,6 +20,7 @@ const ROUTES = [
   [/^\/seances$/, (_, recherche) => <Catalogue recherche={recherche} />],
   [/^\/seances\/nouvelle$/, () => <FormulaireSeance key="nouvelle" />, ['TUTEUR']],
   [/^\/seances\/(\d+)$/, (id) => <DetailSeance key={id} id={id} />],
+  [/^\/mes-seances$/, () => <MesSeances />, ['TUTEUR']],
   [/^\/admin\/modules$/, () => <GestionModules />, ['ADMIN']],
 ];
 
