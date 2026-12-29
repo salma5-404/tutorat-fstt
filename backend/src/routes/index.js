@@ -5,6 +5,7 @@ import * as modules from '../controllers/moduleController.js';
 import * as seances from '../controllers/seanceController.js';
 import * as inscriptions from '../controllers/inscriptionController.js';
 import * as statuts from '../controllers/statutController.js';
+import * as historiques from '../controllers/historiqueController.js';
 
 export const api = Router();
 api.use(identifier);
@@ -29,5 +30,7 @@ api.post('/seances/:id/inscriptions', exiger('ETUDIANT', 'TUTEUR'), seances.insc
 api.delete('/inscriptions/:id', exiger('ETUDIANT', 'TUTEUR'), inscriptions.annuler);
 
 api.patch('/seances/:id/statut', exiger('TUTEUR'), statuts.statut);
+
+api.get('/inscriptions/me', exiger('ETUDIANT', 'TUTEUR'), historiques.mesInscriptions);
 
 api.use((_req, res) => res.status(404).json({ message: 'Route inconnue.', regle: null }));
