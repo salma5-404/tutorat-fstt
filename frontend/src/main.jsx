@@ -11,6 +11,7 @@ import DetailSeance from './pages/DetailSeance.jsx';
 import MesSeances from './pages/MesSeances.jsx';
 import { GestionModules } from './pages/Admin.jsx';
 import './style.css';
+import Historique from './pages/Historique.jsx';
 
 // [adresse, page, rôles autorisés (absent = page publique)]
 const ROUTES = [
@@ -21,6 +22,7 @@ const ROUTES = [
   [/^\/seances\/nouvelle$/, () => <FormulaireSeance key="nouvelle" />, ['TUTEUR']],
   [/^\/seances\/(\d+)$/, (id) => <DetailSeance key={id} id={id} />],
   [/^\/mes-seances$/, () => <MesSeances />, ['TUTEUR']],
+  [/^\/historique$/, () => <Historique />, ['ETUDIANT', 'TUTEUR']],
   [/^\/admin\/modules$/, () => <GestionModules />, ['ADMIN']],
 ];
 
