@@ -1,0 +1,76 @@
+%% V2 : fin du Sprint 2 (migration V004)
+classDiagram
+  class Utilisateur {
+    -int id
+    -String nom
+    -String prenom
+    -String email
+    -String motDePasseHash
+    -Role role
+    +creerCompte()
+    +seConnecter() Jeton
+  }
+  class Role {
+    <<enumeration>>
+    ETUDIANT
+    TUTEUR
+    ADMIN
+  }
+  class Module {
+    -int id
+    -String code
+    -String nom
+    -String description
+    -bool actif
+    +archiver()
+    +reactiver()
+  }
+  class Mode {
+    <<enumeration>>
+    PRESENTIEL
+    EN_LIGNE
+  }
+  class StatutSeance {
+    <<enumeration>>
+    PREVUE
+    COMPLETE
+    ANNULEE
+    TERMINEE
+  }
+  class Seance {
+    -int id
+    -String titre
+    -String description
+    -Mode mode
+    -String salle
+    -String lienVisio
+    -DateTime dateDebut
+    -DateTime dateFin
+    -int placesMax
+    -StatutSeance statut
+    +creer()
+    +getPlacesRestantes() int
+    +recalculerStatut()
+    +annuler()
+    +terminer()
+  }
+  class StatutInscription {
+    <<enumeration>>
+    ACTIVE
+    ANNULEE
+  }
+  class Inscription {
+    -int id
+    -DateTime dateInscription
+    -StatutInscription statut
+    +inscrire()
+    +desinscrire()
+  }
+  Utilisateur "1" --> "0..*" Seance : anime
+  Module "1" --> "0..*" Seance : concerne
+  Utilisateur ..> Role
+  Seance ..> Mode
+  Seance ..> StatutSeance
+  Utilisateur "1" --> "0..*" Inscription : effectue
+  Seance "1" --> "0..*" Inscription : reçoit
+  Inscription ..> StatutInscription
