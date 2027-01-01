@@ -1,0 +1,24 @@
+%% TUT-15 : déposer un avis (RG6)
+sequenceDiagram
+  actor E as Étudiant
+  participant P as Historique
+  participant C as avisController
+  participant S as avisService
+  participant B as Base SQL
+  E->>P: Choisit une note et écrit un commentaire
+  P->>C: POST /api/avis (JWT)
+  C->>S: deposerAvis(donnees, utilisateur)
+  S->>B: SELECT inscription et statut de la séance
+  B-->>S: inscription
+  alt Non inscrit
+    S-->>C: ErreurMetier 403
+  else Séance non terminée
+    S-->>C: ErreurMetier 400
+  else Avis déjà déposé
+    S-->>C: ErreurMetier 409
+  else Séance terminée, inscription active, aucun avis
+    S->>B: INSERT avis
+    S-->>C: avis
+    C-->>P: 201 Created
+    P-->>E: « Merci, votre avis est publié. »
+  end
