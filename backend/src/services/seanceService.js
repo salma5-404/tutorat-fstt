@@ -1,4 +1,4 @@
-// TUT-9, TUT-10 : créer et consulter les séances - règle RG5
+// TUT-9, TUT-10, TUT-17 : créer, consulter et modifier les séances - règle RG5
 import { db, maintenant, transaction } from '../models/db.js';
 import { ErreurMetier, identifiant, texte } from './erreurs.js';
 import { trouverModule } from './moduleService.js';
@@ -111,6 +111,25 @@ export function creerSeance(d, tuteur) {
   return trouverSeance(Number(r.lastInsertRowid), tuteur);
 }
 
+/** TUT-17 : modifier une séance à venir, sans descendre sous le nombre d'inscrits. */
+export function modifierSeance(id, d, tuteur) {
+  return transaction(() => {
+    const s = trouverSeance(id, tuteur);
+    if (s.tuteur.id !== tuteur.id) throw new ErreurMetier(403, 'Cette séance appartient à un autre tuteur.');
+    if (!['PREVUE', 'COMPLETE'].includes(s.statut) || s.commencee) {
+      throw new ErreurMetier(409, 'Seule une séance à venir peut être modifiée.', 'RG4');
+    }
+    const v = valider(d);
+    if (v.places < s.nbInscrits) {
+      throw new ErreurMetier(409, `Impossible de descendre sous le nombre d'inscrits (${s.nbInscrits}).`);
+    }
+    db.prepare(`UPDATE seances SET titre = ?, description = ?, mode = ?, salle = ?, lien_visio = ?,
+                date_debut = ?, date_fin = ?, places_max = ? WHERE id = ?`)
+      .run(v.titre, v.description, v.mode, v.salle, v.lien, v.debut, v.fin, v.places, id);
+    recalculerStatut(id);
+    return trouverSeance(id, tuteur);
+  });
+}
 
 /** RG3 : PREVUE <-> COMPLETE selon les places. À appeler dans une transaction. */
 export function recalculerStatut(id) {
