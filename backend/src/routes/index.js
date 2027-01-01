@@ -7,6 +7,7 @@ import * as inscriptions from '../controllers/inscriptionController.js';
 import * as statuts from '../controllers/statutController.js';
 import * as historiques from '../controllers/historiqueController.js';
 import * as avis from '../controllers/avisController.js';
+import * as tableauDeBord from '../controllers/adminStatsController.js';
 
 export const api = Router();
 api.use(identifier);
@@ -36,5 +37,7 @@ api.get('/inscriptions/me', exiger('ETUDIANT', 'TUTEUR'), historiques.mesInscrip
 
 // TUT-4 : avis et évaluations
 api.post('/avis', exiger('ETUDIANT', 'TUTEUR'), avis.deposer);
+
+api.get('/admin/stats', exiger('ADMIN'), tableauDeBord.stats);
 
 api.use((_req, res) => res.status(404).json({ message: 'Route inconnue.', regle: null }));
