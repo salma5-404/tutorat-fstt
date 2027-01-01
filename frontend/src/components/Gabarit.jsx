@@ -6,7 +6,7 @@ import { Lien, ROLES, heure, jourCourt, nomComplet, useApp } from '../outils.jsx
 const MENUS = {
   VISITEUR: [],
   ETUDIANT: [['/historique', 'Mon historique']],
-  TUTEUR: [['/seances/nouvelle', 'Proposer une séance'], ['/historique', 'Mon historique']],
+  TUTEUR: [['/mes-seances', 'Mes séances'], ['/seances/nouvelle', 'Proposer une séance'], ['/historique', 'Mon historique']],
   ADMIN: [['/admin/modules', 'Modules']],
 };
 

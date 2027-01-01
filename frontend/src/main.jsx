@@ -21,6 +21,7 @@ const ROUTES = [
   [/^\/seances$/, (_, recherche) => <Catalogue recherche={recherche} />],
   [/^\/seances\/nouvelle$/, () => <FormulaireSeance key="nouvelle" />, ['TUTEUR']],
   [/^\/seances\/(\d+)$/, (id) => <DetailSeance key={id} id={id} />],
+  [/^\/seances\/(\d+)\/modifier$/, (id) => <FormulaireSeance key={id} id={id} />, ['TUTEUR']],
   [/^\/mes-seances$/, () => <MesSeances />, ['TUTEUR']],
   [/^\/historique$/, () => <Historique />, ['ETUDIANT', 'TUTEUR']],
   [/^\/admin\/modules$/, () => <GestionModules />, ['ADMIN']],

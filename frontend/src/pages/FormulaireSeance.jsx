@@ -20,7 +20,7 @@ function Formulaire({ seance, modules }) {
     try {
       await (seance ? api('PUT', `/seances/${seance.id}`, corps) : api('POST', '/seances', corps));
       notifier(seance ? 'La séance est modifiée.' : 'La séance est publiée.');
-      naviguer('/seances');
+      naviguer('/mes-seances');
     } catch (err) {
       setErreur(err);
       setOccupe(false);
@@ -55,7 +55,7 @@ function Formulaire({ seance, modules }) {
       <Champ label="Programme (facultatif)" large><textarea name="description" rows={4} maxLength={600} defaultValue={seance?.description} /></Champ>
       {erreur && <Etat erreur={erreur} />}
       <div className="large actions">
-        <Lien vers="/seances" className="bouton contour">Annuler</Lien>
+        <Lien vers="/mes-seances" className="bouton contour">Annuler</Lien>
         <button className="bouton" disabled={occupe}>{seance ? 'Enregistrer' : 'Publier la séance'}</button>
       </div>
     </form>

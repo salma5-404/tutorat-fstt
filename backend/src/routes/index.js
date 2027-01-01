@@ -26,6 +26,7 @@ api.delete('/modules/:id', exiger('ADMIN'), modules.retirer);
 api.get('/seances', seances.lister);
 api.get('/seances/:id', seances.detail);
 api.post('/seances', exiger('TUTEUR'), seances.creer);
+api.put('/seances/:id', exiger('TUTEUR'), seances.modifier);
 
 // TUT-3 : inscriptions (un tuteur peut suivre la séance d'un autre tuteur)
 api.post('/seances/:id/inscriptions', exiger('ETUDIANT', 'TUTEUR'), seances.inscription);
