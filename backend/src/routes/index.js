@@ -38,6 +38,7 @@ api.get('/inscriptions/me', exiger('ETUDIANT', 'TUTEUR'), historiques.mesInscrip
 
 // TUT-4 : avis et évaluations
 api.post('/avis', exiger('ETUDIANT', 'TUTEUR'), avis.deposer);
+api.get('/tuteurs/:id/avis', avis.ficheTuteur);
 
 api.get('/admin/stats', exiger('ADMIN'), tableauDeBord.stats);
 
